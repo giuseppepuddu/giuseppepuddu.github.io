@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gallery Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: bold;
+      color: #666600;
+      font-family: 'Dancing Script', cursive;
+      margin: 0;
+      padding: 40px; 
+     }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    body p a {
+      text-decoration: none; /* removes underline */
+      color: #666600;
+      font-weight: bold;
+      font-family: 'Dancing Script', cursive;
+      transition: all 0.3s ease;
+    }
+
+    body p a:hover {
+      color: red;
+      font-style: italic;
+    }
+
+    /* Gallery grid */
+    .gallery {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* ✅ 4 per row */
+      gap: 20px;
+      justify-items: center;
+    }
+
+    @media (max-width: 1200px) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr); /* 3 per row */
+      }
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr); /* 2 per row */
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery {
+        grid-template-columns: 1fr; /* 1 per row */
+      }
+    }
+
+   .gallery img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: block;
+      border-radius: 6px; 
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 2000;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+    }
+
+    #lightbox figure {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+
+    .lightbox-image {
+      width: 80vw; /* was 60vw */
+      height: auto; /* let height scale proportionally */
+      max-height: 90vh; /* keep it within viewport */
+      display: block;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 0.5s;
+      object-fit: contain;
+      border-radius: 12px; /* optional: round corners */
+    }
+
+        #close, #prev, #next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.6);
+      border: none;
+      padding: 20px;        /* increase clickable area */
+      border-radius: 50%;   /* round buttons */
+      color: var(--lightbox-controls-color);
+      font-size: 28px;      /* bigger symbols */
+      z-index: 10;
+    }
+
+    #lightbox #close::before,
+    #lightbox #close::after {
+      content: "";
+      position: absolute;
+      width: 60%;
+      height: 3px;
+      background: #fafafa;
+      border-radius: 2px;
+    }
+
+    #lightbox #close {
+      top: 20px;
+      right: 20px;
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    #lightbox #close::before {
+      transform: rotate(45deg);
+    }
+
+    #lightbox #close::after {
+      transform: rotate(-45deg);
+    }
+
+    #lightbox #close:hover {
+      background: rgba(178, 34, 52, 0.95);
+    }
+
+    #lightbox #prev {
+      left: 30px;
+      font-size: 36px;      /* arrow bigger */
+    }
+
+    #lightbox #next {
+      right: 30px;
+      font-size: 36px;      /* arrow bigger */
+    }
+
+    #close:hover, #prev:hover, #next:hover {
+      color: var(--lightbox-controls-hover-color);
+      background: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease-in-out;
+    }
+
+
+    header {
+          text-align: center;
+          padding: 20px;
+        }
+
+        header img {
+          max-width: 100%;
+          height: auto;
+        }
+        
+ 
+  </style>
+</head>
+<body background="staticfiles/jpg/telabianca.JPG">
+
+  <p><img src="staticfiles/gif/bottone.gif" width="14" height="14"><a href="index.html"> Home</a></p>
+  <p><img src="staticfiles/gif/bottone.gif" width="14" height="14"><a href="opere.html"> Le sue opere</a></a></p>
+
+  
+  <div class="gallery-container">
+    <section class="gallery" id="gallery" margin-top="125px" >
+      <img src='staticfiles/gallery/grafiche/02bb9305-b46c-4f4d-8e8c-49462df7b3d9.jpg' />
+<img src='staticfiles/gallery/grafiche/103887484_113385423748401_2678917038470222552_n.jpg' />
+<img src='staticfiles/gallery/grafiche/103944978_113383470415263_1222976891946726790_n.jpg' />
+<img src='staticfiles/gallery/grafiche/103979825_113385883748355_5581819298960175281_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104061496_113381853748758_988771718200403451_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104092782_113380790415531_2727700383940826557_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104096703_113385660415044_3045500597940201367_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104097906_113384867081790_1655187606728483287_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104102412_113383950415215_5270752497520369755_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104109613_113383877081889_7296048907854243834_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104170236_113380723748871_4770655020694174624_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104170236_113383563748587_3723814278334980387_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104204519_113383160415294_899718692725569041_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104210118_113382100415400_7682587213028461471_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104211653_113381137082163_8754957288587395138_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104212074_113382613748682_6986239969647102116_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104214189_113383270415283_2137520292498583977_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104219506_113381990415411_5241722400159031572_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104224819_113382753748668_1533881852549815247_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104231160_113385273748416_6274272270432439507_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104244900_113386410414969_6505991089583755181_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104247206_113382483748695_5389724349214321950_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104260223_113383657081911_790185668820807487_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104261803_113380937082183_3984140738299289399_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104262952_113384243748519_6411159717235985325_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104262953_113386777081599_7895162598744592372_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104267370_113381637082113_3229639796040819304_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104269787_113385043748439_80402083781654247_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104275799_113386273748316_8799184071756896982_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104279163_113386897081587_2530671864311696121_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104287056_113386503748293_3320385701694563248_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104288854_113386623748281_4788068266676757833_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104289162_113383387081938_4025956552865829721_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104289162_113383787081898_5219671791496113235_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104289286_113383570415253_9222972344052340056_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104289553_113384337081843_7821440340700796094_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104290585_113383083748635_3443019593040895239_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104294517_113382467082030_6399688348366544978_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104295220_113385767081700_4398312756481423213_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104296780_113383010415309_119599505774836009_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104296780_113386980414912_2282615920298480358_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104296926_113382103748733_3480812983621651417_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104300122_113381223748821_871428820734427361_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104300122_113384237081853_8937253437423368221_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104301169_113386903748253_1352427816789410137_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104303070_113385033748440_5419446198621086056_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104306322_113381053748838_8760847977492955181_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104307713_113382337082043_4042513859888725260_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104310880_113381400415470_167793016994979024_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104312318_113386280414982_4850104144154228385_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104314356_113383077081969_8350051549813351364_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104315322_113383057081971_3714632506172563772_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104315911_113384863748457_1400057294047989277_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104321936_113383663748577_2056681190105166352_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104322943_113383780415232_3582787432289128533_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104323887_113382690415341_4680478405877288697_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104323891_113380797082197_5434803093320171802_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104324345_113383880415222_7513491847133509289_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104325411_113382543748689_5750281064322687361_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104328756_113383870415223_1473391373097741226_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104329682_113382827081994_5128050659309912050_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104332454_113381123748831_6012985010874711300_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104333303_113385887081688_8320322703558156125_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104337943_113384120415198_4934061744499061873_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104347210_113383653748578_5393566550141466155_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104358899_113385657081711_2956200678421732644_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104359888_113383157081961_7848699112992959875_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104360876_113382373748706_2715884177830704932_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104371865_113384607081816_3379376612319392349_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104380256_113384240415186_1882872835019576984_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104383049_113385253748418_6218754998628197001_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104383137_113382537082023_8972290136137331436_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104388494_113385137081763_3204604889465018240_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104391125_113385580415052_6199269184136173682_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104393156_113385950415015_6327030095157285760_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104393802_113383380415272_1357101919230152336_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104393928_113385047081772_2671033120784054402_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104401876_113380953748848_4319671354541448236_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104402718_113383477081929_4475498113445952816_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104403893_113386000415010_5078072582119779746_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104411052_113386253748318_1408873087100718756_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104411596_113381860415424_4264433196945262854_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104412636_113386500414960_880635901207469485_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104415400_113385257081751_4183051764612202699_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104417603_113384533748490_3989290310227789682_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104418110_113382220415388_4180587781108129870_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104420127_113383377081939_6269392020445597197_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104420135_113381643748779_4473564397051096206_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104420863_113380883748855_6837795777124383251_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104422365_113384540415156_2860381204644467525_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104427423_113384737081803_2298310094935511867_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104428135_113386100415000_6643415834719536592_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104428750_113386090415001_8809240382280102295_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104428965_113386703748273_2394300692367430250_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104429368_113380880415522_1417586772101139470_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104430434_113382217082055_8599232279518776634_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104431405_113382853748658_8256059352533249801_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104432873_113385497081727_7803477173136062314_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104433402_113383280415282_8079463585233460697_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104433436_113386510414959_8952233775340880364_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104434667_113386413748302_1572571790539020517_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104435357_113382850415325_9123906517384754214_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104437549_113381377082139_2570955213103793942_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104444261_113383957081881_7563340437958242922_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104447026_113381987082078_4789817009065170537_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104448701_113385763748367_3386615032307439298_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104456047_113382960415314_4752899147772168725_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104458328_113385757081701_4116967304238553575_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104461948_113382107082066_1457450292404290263_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104469363_113381060415504_6304939763723394076_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104471372_113385433748400_6928788587722642481_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104475445_113381533748790_2000059476010460834_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104480111_113381227082154_961710549162510114_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104481544_113384143748529_2680368955746314624_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104482534_113384743748469_6655133588690299909_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104482823_113384530415157_59077400045839048_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104489688_113381397082137_2533259686538461958_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104490396_113381043748839_5334136774956205023_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104490399_113382800415330_168251639977416988_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104491809_113382920415318_7064932519359246676_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104491809_113384630415147_3725507673387215774_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104493494_113381127082164_4251321413010568103_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104494797_113384343748509_94249197904307855_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104496301_113385160415094_5517408417720257622_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104537829_113386117081665_7129299891364080372_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104540494_113384117081865_8708201423378541955_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104540495_113383163748627_652383363975957656_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104555220_113386717081605_3637008061450518573_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104561903_113384860415124_660216467031522693_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104568257_113385573748386_8489658038062202196_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104575241_113382207082056_4926655998874867140_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104581955_113382693748674_3461935612696418017_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104587749_113381527082124_6415796578280992338_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104591757_113385140415096_7315636432274423933_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104599387_113385430415067_6358456415106467755_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104674630_113383287081948_2620152136455096083_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104675341_113383947081882_6204102931206044820_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104683634_113386723748271_6915857538526052502_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104683634_113386790414931_4248329508514325187_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104686300_113380870415523_8983886106642120287_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104686303_113386620414948_9069066557511839596_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104688458_113386420414968_8947971425524142434_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104697037_113380970415513_3832237369335364821_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104708241_113386003748343_7831197392463858858_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104710909_113386983748245_8527122316263930140_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104722211_113386793748264_2686527322876582018_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104733482_113381640415446_5491486083823590933_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104735945_117048796715397_5415682011249170664_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104746108_113382463748697_3788477601176093837_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104774020_113384740415136_4687976220056776677_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104813194_113381847082092_20664162700506624_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104820132_113381993748744_399122640428231757_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104820398_113384347081842_1606326442759307692_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104835994_117048650048745_5792641447916159766_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104851030_113385333748410_8383712687238991455_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104864054_113386870414923_3975134610660323369_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104872799_117004356719841_5630342439895212652_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104874345_113386627081614_8788971245416531747_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104876654_113381233748820_9023486746872368102_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104878657_117049323382011_5032237925663734657_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104885774_117048490048761_2848723951348604714_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104887002_113380713748872_2566457873641986220_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104894203_117049103382033_2849401743264037786_n.jpg' />
+<img src='staticfiles/gallery/grafiche/104983745_117004483386495_8003685308206801812_n.jpg' />
+<img src='staticfiles/gallery/grafiche/105027370_117049536715323_1357237156773830647_n.jpg' />
+<img src='staticfiles/gallery/grafiche/105040289_117004160053194_4391527062364751667_n.jpg' />
+<img src='staticfiles/gallery/grafiche/105580871_117048950048715_862299253340220643_n.jpg' />
+<img src='staticfiles/gallery/grafiche/529877964_766137852443868_5739888075927260872_n.jpg' />
+<img src='staticfiles/gallery/grafiche/82198817_113385663748377_1947584963228620550_n.jpg' />
+<img src='staticfiles/gallery/grafiche/82526258_113384627081814_228111742470491813_n.jpg' />
+<img src='staticfiles/gallery/grafiche/82885497_113383467081930_8129725783260145078_n.jpg' />
+<img src='staticfiles/gallery/grafiche/83020856_113382353748708_6034309829804259479_n.jpg' />
+<img src='staticfiles/gallery/grafiche/83120805_113383793748564_7103258725347399879_n.jpg' />
+<img src='staticfiles/gallery/grafiche/83155254_113385337081743_8973188039767126893_n.jpg' />
+<img src='staticfiles/gallery/grafiche/83351689_113385493748394_8820084699709909579_n.jpg' />
+<img src='staticfiles/gallery/grafiche/83433458_113380717082205_9088642965500501620_n.jpg' />
+<img src='staticfiles/gallery/grafiche/83466507_113382793748664_4687172506088491678_n.jpg' />
+<img src='staticfiles/gallery/grafiche/83639200_113380787082198_5725817930494504492_n.jpg' />
+<img src='staticfiles/gallery/grafiche/83780276_113381530415457_278219293733662092_n.jpg' />
+<img src='staticfiles/gallery/grafiche/a1c4ae43-8181-4ffd-9562-aabe3fe4b7ff.jpg' />
+
+    </section>
+  </div>
+      
+
+  <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+    <span class="close" id="close">&times;</span>
+    <span class="arrow prev" id="prev">←</span>
+    <span class="arrow next" id="next">→</span>
+    <figure>
+      <img src="" alt="" class="lightbox-image" id="lightbox-image">
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="staticfiles/js/gallery.js"></script>
+</body>
+</html>
